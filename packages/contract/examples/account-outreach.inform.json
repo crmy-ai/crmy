@@ -1,0 +1,116 @@
+{
+  "contract_version": "crmy.action_context.v1",
+  "subject_type": "account",
+  "subject_id": "acct-northstar",
+  "generated_at": "2026-07-16T12:00:00.000Z",
+  "operating_mode": "inform",
+  "guidance": {
+    "summary": "Customer outreach is allowed. Include technical validation as the next step.",
+    "can_execute": true,
+    "warning_reasons": [],
+    "review_reasons": [],
+    "recommended_next_steps": ["Draft outreach referencing the security-review blocker."]
+  },
+  "action_packet": {
+    "version": "crmy.action_context.v1",
+    "action_type": "customer_outreach",
+    "objective": "Draft customer outreach for Northstar Labs",
+    "status": "ready",
+    "risk_level": "low",
+    "operating_mode": "inform",
+    "can_execute": true,
+    "agent_instructions": [
+      "Cite source evidence for any customer claim.",
+      "Keep the procurement claim out of committed statements until confirmed."
+    ],
+    "use_as_truth": [
+      {
+        "kind": "memory",
+        "id": "mem-blocker",
+        "context_type": "pain_point",
+        "title": "Security review is the active expansion blocker",
+        "summary": "Confirmed from the latest call.",
+        "confidence": 0.9,
+        "evidence_refs": [
+          { "source_type": "transcript", "source_id": "src-call-0714", "snippet": "security review is the blocker" }
+        ]
+      }
+    ],
+    "use_with_caution": [],
+    "do_not_use_as_truth": [
+      {
+        "kind": "signal",
+        "id": "sig-procurement",
+        "context_type": "next_step",
+        "title": "Procurement is not involved yet",
+        "summary": "Grounded in source but not confirmed as Memory."
+      }
+    ],
+    "evidence_to_cite": [
+      {
+        "kind": "memory",
+        "id": "mem-blocker",
+        "title": "Security review is the active expansion blocker",
+        "summary": "Confirmed from the latest call."
+      }
+    ],
+    "source_posture": {
+      "summary": "Predominantly customer-authored context.",
+      "dominant_source": "customer_authored",
+      "counts": { "customer_authored": 2, "seller_authored": 0, "system_of_record": 0, "internal": 0, "unknown": 0 },
+      "customer_authored_claims_present": true,
+      "seller_authored_context_present": false,
+      "weak_or_unknown_sources_present": false,
+      "instructions": ["Prefer customer-authored claims when drafting."]
+    },
+    "recommended_actions": [
+      {
+        "id": "rec-draft",
+        "label": "Draft outreach email",
+        "description": "Reference the security-review blocker and propose technical validation.",
+        "priority": "primary",
+        "can_execute_now": true,
+        "customer_or_system_effect": false,
+        "requires_human_review": false,
+        "next_tool": "email_draft_preview",
+        "proposed_action_type": "customer_outreach"
+      }
+    ],
+    "action_boundaries": {
+      "allowed": ["customer_outreach"],
+      "warnings": ["Expansion timeline has not been reconfirmed recently."],
+      "blocked": [],
+      "required_review": []
+    },
+    "next_tools": ["email_draft_preview"]
+  },
+  "briefing": {},
+  "readiness": {
+    "status": "ready",
+    "risk_level": "low",
+    "reasons": ["Grounded customer context is available."],
+    "blockers": [],
+    "review_required": false
+  },
+  "checks": {},
+  "allowed_actions": [
+    { "action_type": "customer_outreach", "status": "allowed", "required_scopes": ["customer:write"], "reasons": [] }
+  ],
+  "source_posture": {
+    "summary": "Predominantly customer-authored context.",
+    "dominant_source": "customer_authored",
+    "counts": { "customer_authored": 2, "seller_authored": 0, "system_of_record": 0, "internal": 0, "unknown": 0 },
+    "customer_authored_claims_present": true,
+    "seller_authored_context_present": false,
+    "weak_or_unknown_sources_present": false,
+    "instructions": ["Prefer customer-authored claims when drafting."]
+  },
+  "next_tools": ["email_draft_preview"],
+  "context_packing": { "token_budget_profile": "standard", "evidence_mode": "summary", "ranking_strategy": "action_ranked" },
+  "required_handoffs": [],
+  "proof": {
+    "used_context_entry_ids": ["mem-blocker"],
+    "used_signal_group_ids": [],
+    "expected_receipts": ["retrieval_receipt"]
+  }
+}

@@ -11,6 +11,7 @@
     "NOTICE"
   ],
   "workspaces": [
+    "packages/contract",
     "packages/shared",
     "packages/server",
     "packages/cli",
@@ -18,14 +19,15 @@
     "packages/openclaw-plugin"
   ],
   "scripts": {
-    "build": "npm run build --workspace=packages/shared && npm run build --workspace=packages/web && npm run build --workspace=packages/server && npm run build --workspace=packages/cli && npm run build --workspace=packages/openclaw-plugin",
+    "build": "npm run build --workspace=packages/contract && npm run build --workspace=packages/shared && npm run build --workspace=packages/web && npm run build --workspace=packages/server && npm run build --workspace=packages/cli && npm run build --workspace=packages/openclaw-plugin",
     "dev": "npm run dev:server & npm run dev:web & wait",
     "dev:server": "npm run dev --workspace=packages/server",
     "dev:web": "npm run dev --workspace=packages/web",
     "test": "node --test packages/server/test/durability.test.mjs",
     "test:cli-coverage": "node --test packages/cli/test/coverage.test.mjs",
+    "test:contract": "npm run build --workspace=packages/contract && node --test packages/contract/test/*.test.mjs",
     "test:ui-smoke": "node scripts/ui-smoke.mjs",
-    "lint": "tsc -p packages/shared/tsconfig.json --noEmit && tsc -p packages/server/tsconfig.json --noEmit && tsc -p packages/cli/tsconfig.json --noEmit && tsc -p packages/web/tsconfig.json --noEmit",
+    "lint": "tsc -p packages/contract/tsconfig.json --noEmit && tsc -p packages/shared/tsconfig.json --noEmit && tsc -p packages/server/tsconfig.json --noEmit && tsc -p packages/cli/tsconfig.json --noEmit && tsc -p packages/web/tsconfig.json --noEmit",
     "migrate": "tsx scripts/migrate.ts",
     "start:server": "node packages/server/dist/index.js"
   },

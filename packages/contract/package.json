@@ -1,0 +1,51 @@
+{
+  "name": "@crmy/contract",
+  "version": "0.1.0",
+  "description": "Canonical, implementation-neutral definition of the crmy.action_context governance-and-proof contract: Zod schemas, TypeScript types, JSON Schema, and a conformance kit any agent runtime can validate against.",
+  "type": "module",
+  "files": [
+    "dist",
+    "schema",
+    "!dist/**/*.map"
+  ],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema/action-context.v1.schema.json": "./schema/action-context.v1.schema.json"
+  },
+  "bin": {
+    "crmy-conformance": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "dev": "tsc --watch",
+    "generate:schema": "node scripts/generate-schema.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "agent",
+    "governance",
+    "provenance",
+    "action-context",
+    "conformance",
+    "mcp",
+    "contract"
+  ],
+  "dependencies": {
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0",
+    "zod-to-json-schema": "^3.23.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "Apache-2.0"
+}
